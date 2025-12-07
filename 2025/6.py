@@ -3,9 +3,7 @@
 import operator
 from functools import reduce
 
-with open("6.input") as file:
-    data = [line.replace('\n', '') for line in file.readlines()]
-
+def part1(data):
     grid = [line.split() for line in data]
     total = 0
 
@@ -16,13 +14,13 @@ with open("6.input") as file:
             s = op(s, int(grid[row][col]))
         total += s
 
-    print(total)
+    return total
 
-
+def part2(data):
     values = [[]]
     operators = []
 
-    row = 0
+    i = 0
     
     for x in range(len(data[0]) - 1, -1, -1):
         curr = 0
@@ -36,10 +34,14 @@ with open("6.input") as file:
 
         if curr == 0:
             values.append([])
-            row += 1
+            i += 1
         else:
-            values[row].append(curr)
+            values[i].append(curr)
     
-    total = sum(reduce(op, vals) for vals, op in zip(values, operators))
+    return sum(reduce(op, vals) for vals, op in zip(values, operators))
 
-    print(total)
+with open("6.input") as file:
+    data = [line.replace('\n', '') for line in file.readlines()]
+
+    print(part1(data))
+    print(part2(data))
