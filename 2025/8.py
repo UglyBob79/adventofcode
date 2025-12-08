@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from itertools import combinations, product
+from itertools import combinations
 from math import dist
 from functools import reduce
 import operator
@@ -9,8 +9,8 @@ def calc_dists(circuits):
     return sorted([(dist(c1, c2), (c1, c2)) for c1, c2 in combinations(circuits, 2)])
 
 def merge(circuits, a, b):
-    c1 = next((circuit for circuit in circuits if a in circuit), None)
-    c2 = next((circuit for circuit in circuits if b in circuit), None)
+    c1 = next(circuit for circuit in circuits if a in circuit)
+    c2 = next(circuit for circuit in circuits if b in circuit)
 
     if c1 == c2:
         return
